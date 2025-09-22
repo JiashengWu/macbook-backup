@@ -56,7 +56,11 @@ create_runner() {
     cat >"$runner_file" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-source <(curl -fsSL https://raw.githubusercontent.com/JiashengWu/macbook-backup/refs/heads/main/backup.sh)
+
+tmp=$(mktemp)
+curl -fsSL https://raw.githubusercontent.com/JiashengWu/macbook-backup/refs/heads/main/backup.sh >"$tmp"
+source "$tmp"
+rm -f "$tmp"
 
 # Backup from...
 SRC_ROOT="${SRC_ROOT:-$HOME}"
