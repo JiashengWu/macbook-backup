@@ -19,6 +19,9 @@ Usage:
   \$ ${0} create-runner
   \$ ${0} run
 
+Alternative:
+  \$ bash <(curl -fsSL https://raw.githubusercontent.com/JiashengWu/macbook-backup/refs/heads/main/backup.sh)
+
 EOF
 }
 
@@ -53,7 +56,7 @@ create_runner() {
     cat >"$runner_file" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-source /Users/jiasheng/zoo/backup.sh
+source <(curl -fsSL https://raw.githubusercontent.com/JiashengWu/macbook-backup/refs/heads/main/backup.sh)
 
 # Backup from...
 SRC_ROOT="${SRC_ROOT:-$HOME}"
@@ -147,6 +150,6 @@ main() {
     esac
 }
 
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+if [[ "${BASH_SOURCE[0]:-}" == "$0" ]]; then
     main "$@"
 fi
